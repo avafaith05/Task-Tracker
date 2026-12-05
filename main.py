@@ -1,5 +1,6 @@
 from models import Task, Category, Subtask
 from datetime import date
+from prioritization import calculate_urgency, calculate_priority, rank_tasks
 
 # mock category data
 school = Category(1, "School", "#F5D5E4")
@@ -93,9 +94,22 @@ tasks = [task1, task2, task3, task4,
          task5, task6, task7, task8]
 
 # Test categories
+"""
 for category in categories:
     print(category)
 
 # Test tasks
 for task in tasks:
     print(task)
+
+for task in tasks:
+    print(task.title, calculate_urgency(task.due_date))
+
+for task in tasks:
+    print(task.title, round(calculate_priority(task), 2))
+"""
+
+ranked_tasks = rank_tasks(tasks)
+
+for task in ranked_tasks:
+    print(task.title, round(calculate_priority(task), 2))
